@@ -1,0 +1,69 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Task Manager — Kanban</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Task Manager</h1>
+    <div class="search-wrap">
+      <input id="searchInput" placeholder="Search tasks..." />
+      <button id="exportBtn" title="Export JSON">Export</button>
+      <button id="importBtn" title="Import JSON">Import</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls">
+      <form id="taskForm">
+        <input id="title" placeholder="Task title" required />
+        <select id="priority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+        <input id="due_date" type="date" />
+        <input id="tags" placeholder="tags (comma separated)" />
+        <button type="submit">Add Task</button>
+      </form>
+    </section>
+
+    <section class="board">
+      <div class="column" data-status="todo">
+        <h2>To Do</h2>
+        <div class="list" id="todoList"></div>
+      </div>
+      <div class="column" data-status="inprogress">
+        <h2>In Progress</h2>
+        <div class="list" id="inprogressList"></div>
+      </div>
+      <div class="column" data-status="done">
+        <h2>Done</h2>
+        <div class="list" id="doneList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- task detail modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="closeModal" class="close">×</button>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+      <p><strong>Priority:</strong> <span id="modalPriority"></span></p>
+      <p><strong>Due:</strong> <span id="modalDue"></span></p>
+      <p><strong>Tags:</strong> <span id="modalTags"></span></p>
+      <div class="modal-actions">
+        <button id="editBtn">Edit</button>
+        <button id="deleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

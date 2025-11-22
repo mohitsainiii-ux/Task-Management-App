@@ -1,0 +1,78 @@
+/* assets/styles.css */
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --accent:#7c3aed;
+  --muted:#94a3b8;
+  --glass: rgba(255,255,255,0.03);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,Segoe UI,system-ui,Roboto,Arial;
+  background: linear-gradient(180deg,#071025 0%, #071025 60%, #06101a 100%);
+  color:#e6eef8;
+  min-height:100vh;
+}
+
+/* topbar */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 24px;
+  border-bottom:1px solid rgba(255,255,255,0.03);
+  backdrop-filter: blur(6px);
+}
+.topbar h1{margin:0;font-size:20px;letter-spacing:0.6px}
+.search-wrap{display:flex;gap:8px;align-items:center}
+.search-wrap input{
+  padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);
+  background:var(--glass); color:var(--muted); min-width:180px;
+}
+.search-wrap button{
+  padding:8px 10px;border-radius:8px;border:none;background:var(--accent);color:white;cursor:pointer;
+}
+
+/* controls */
+.controls{padding:16px 24px}
+#taskForm{display:flex;gap:8px;flex-wrap:wrap}
+#taskForm input, #taskForm select{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:var(--card);color:var(--muted)}
+#taskForm button{padding:8px 12px;border-radius:8px;background:var(--accent);border:none;color:white;cursor:pointer}
+
+/* board layout */
+.board{display:flex;gap:16px;padding:16px 24px;align-items:flex-start}
+.column{
+  flex:1;min-width:260px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+}
+.column h2{font-size:16px;margin:0 0 8px 0}
+.list{min-height:120px;display:flex;flex-direction:column;gap:10px;transition:all .2s ease}
+
+/* task card */
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.45);
+  cursor:grab; user-select:none;
+  transform-origin: center;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.card:active{cursor:grabbing}
+.card:hover{transform: translateY(-6px) scale(1.01); box-shadow: 0 10px 28px rgba(0,0,0,0.6);}
+.card .meta{font-size:12px;color:var(--muted);margin-top:8px;display:flex;justify-content:space-between}
+.badge{padding:4px 8px;border-radius:999px;font-size:12px;background:rgba(255,255,255,0.03);color:var(--muted)}
+
+/* modal */
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.55);backdrop-filter: blur(6px);transition:opacity .2s ease}
+.modal.hidden{display:none;opacity:0;pointer-events:none}
+.modal-content{background:linear-gradient(180deg, #071428, #041024);padding:18px;border-radius:12px;min-width:320px;max-width:560px;box-shadow:0 12px 40px rgba(2,6,23,0.7)}
+.close{position:absolute;right:20px;top:18px;background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer}
+
+/* responsive */
+@media (max-width:900px){
+  .board{flex-direction:column}
+  .topbar{flex-direction:column;gap:12px;align-items:flex-start}
+}
